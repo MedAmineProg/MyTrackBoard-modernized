@@ -1,0 +1,31 @@
+# Full-stack: MongoDB + the backend API in one command.
+#   docker compose up --build
+#
+# Secrets are read from MyTrackBoard/.env (copy MyTrackBoard/.env.example first).
+# MONGODB_URI is overridden here to point at the `mongo` service container.
+services:
+  mongo:
+    image: mongo:7
+    container_name: mytrackboard-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    build: ./MyTrackBoard
+    container_name: mytrackboard-api
+    restart: unless-stopped
+    env_file:
+      - ./MyTrackBoard/.env
+    environment:
+      # Override so the API reaches Mongo over the compose network, not localhost.
+      MONGODB_URI: mongodb://mongo:27017/MyTrackBoard
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:

@@ -1,0 +1,28 @@
+# Dependencies
+**/node_modules/
+
+# Secrets — never commit
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Uploaded files (user data)
+MyTrackBoard/storages/*
+!MyTrackBoard/storages/.gitkeep
+
+# Build output
+**/dist/
+**/build/
+**/.expo/
+**/web-build/
+
+# Logs
+**/*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# Preserved per-tier git history from before the monorepo flatten.
+# Safe to delete once you're happy with the combined repo.
+.git-backups/

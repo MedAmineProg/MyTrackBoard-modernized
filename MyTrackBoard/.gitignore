@@ -1,0 +1,9 @@
+node_modules/
+
+# Secrets — never commit
+.env
+.env.local
+
+# Uploaded files (user data) — keep the folder, not its contents
+storages/*
+!storages/.gitkeep
