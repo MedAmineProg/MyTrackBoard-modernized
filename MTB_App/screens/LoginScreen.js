@@ -17,6 +17,7 @@ import {
 
 import Loader from './components/Loader';
 import { login } from '../services/auth';
+import { API_URL } from '../services/config';
 
 const LoginScreen = ({navigation}) => {
   const [userEmail, setUserEmail] = useState('');
@@ -43,10 +44,18 @@ const LoginScreen = ({navigation}) => {
       navigation.replace('DrawerNavigationRoutes');
     } catch (error) {
       setLoading(false);
-      const msg =
-        error.response && error.response.data && error.response.data.message
-          ? error.response.data.message
-          : 'Login failed. Please check your credentials.';
+      let msg;
+      if (error.response) {
+        // Server responded (e.g. 401) — trust its message.
+        msg =
+          (error.response.data && error.response.data.message) ||
+          'Login failed. Please check your credentials.';
+      } else if (error.request) {
+        // Request sent but no response — the backend is unreachable.
+        msg = `Cannot reach the server at ${API_URL}. Make sure the backend is running and your phone is on the same Wi-Fi.`;
+      } else {
+        msg = error.message || 'Login failed.';
+      }
       setErrortext(msg);
     }
   };
@@ -172,7 +181,7 @@ const styles = StyleSheet.create({
   },
   inputStyle: {
     flex: 1,
-    color: 'white',
+    color: '#333',
     paddingLeft: 15,
     paddingRight: 15,
     borderWidth: 1,

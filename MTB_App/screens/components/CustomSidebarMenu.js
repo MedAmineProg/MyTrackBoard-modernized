@@ -92,7 +92,7 @@ const stylesSidebar = StyleSheet.create({
     alignItems: 'center',
   },
   profileHeaderText: {
-    color: 'white',
+    color: '#134f5c', // dark: was white, invisible on the light-cyan header
     alignSelf: 'center',
     paddingHorizontal: 10,
     fontWeight: 'bold',
