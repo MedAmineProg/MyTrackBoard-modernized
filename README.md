@@ -7,7 +7,7 @@ It has three tiers:
 |------|--------|-------|------|
 | **API** | [`MyTrackBoard/`](MyTrackBoard/) | Node · Express 5 · MongoDB / Mongoose 8 | `5000` |
 | **Admin dashboard** | [`my-track-dashboard/`](my-track-dashboard/) | React 19 · Vite · TanStack Query · AdminLTE (CSS) | `3000` |
-| **Mobile app** | [`MTB_App/`](MTB_App/) | React Native 0.79 · Expo SDK 53 · React 19 | Expo dev client |
+| **Mobile app** | [`MTB_App/`](MTB_App/) | React Native 0.81 · Expo SDK 54 · React 19 | Expo Go / dev client |
 
 The domain is modelled in French: `Employe`, `Conge` (leave), `Demande` (request),
 `Horaire` (work schedule), `Paiement` (payroll), `Document`, `Message`, `Calendar`, `Users`.
@@ -179,7 +179,7 @@ version-upgrade churn is separable from the design changes:
   (`bcrypt` → pure-JS `bcryptjs` removed the last native-build advisories).
 - **Dashboard:** CRA → Vite, React 17→19, manual `useEffect`/axios → TanStack Query,
   real cookie auth + route guards, jQuery removed (AdminLTE CSS kept). Vulnerabilities 84→0.
-- **Mobile:** Expo SDK 44→53, RN 0.64→0.79, React 17→19, react-navigation 6→7, real
+- **Mobile:** Expo SDK 44→54, RN 0.64→0.81, React 17→19, react-navigation 6→7, real
   Bearer auth (was hardcoded to always succeed). Now installs, bundles, and authenticates.
 
 ## Verification status

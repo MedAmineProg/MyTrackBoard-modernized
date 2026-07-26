@@ -1,13 +1,14 @@
 # MyTrackBoard — Mobile App
 
-React Native (Expo SDK 53) employee-facing app for the MyTrackBoard HR system.
+React Native (Expo SDK 54) employee-facing app for the MyTrackBoard HR system.
 See the [root README](../README.md) for the overall architecture.
 
 ## Run
 
 ```bash
 npm install
-npx expo start --dev-client
+npx expo start --go          # run in Expo Go (no native build needed)
+# or: npx expo start --dev-client   # for a custom dev/EAS build
 ```
 
 Point it at your backend via `EXPO_PUBLIC_API_URL` or by editing `services/config.js`:
