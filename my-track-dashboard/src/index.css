@@ -1,0 +1,22 @@
+/* AdminLTE normally delegates scrolling (page + sidebar) to the jQuery
+ * OverlayScrollbars plugin. jQuery was removed during modernization, so restore
+ * native scrolling here. */
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+/* Let the sidebar menu scroll on its own when it's taller than the viewport. */
+.main-sidebar,
+.main-sidebar .sidebar {
+  overflow-y: auto;
+}
+
+/* Bootstrap makes an open modal scrollable by adding `.modal-open` to <body>
+ * from its JS (removed with jQuery). Our modals are React-shown with the `show`
+ * class, so let a shown modal scroll natively when it's taller than the viewport. */
+.modal.show {
+  overflow-y: auto;
+}

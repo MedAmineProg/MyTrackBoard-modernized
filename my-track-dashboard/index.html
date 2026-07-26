@@ -19,7 +19,10 @@
     <link rel="stylesheet" href="/dist/css/adminlte.min.css">
     <title>MyTrackBoard Admin Dashboard</title>
   </head>
-  <body class="hold-transition dark-mode sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
+  <!-- layout-fixed / layout-navbar-fixed / layout-footer-fixed removed: those
+       modes hand scrolling to AdminLTE's jQuery OverlayScrollbars plugin, which
+       was dropped with jQuery. Static layout scrolls natively. -->
+  <body class="hold-transition dark-mode sidebar-mini">
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
 
